@@ -1,75 +1,35 @@
-# React + TypeScript + Vite
+# Retail payment and delivery demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A furniture store can dispatch an order after a deposit, but the driver needs a confirmed full payment before handing it over. This independent, AI-assisted prototype lets a merchant, customer and driver work through that decision with a shared sample order.
 
-Currently, two official plugins are available:
+## Try the order
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. In **Merchant**, choose the 30% deposit on THB 25,000 and generate the demo QR. Confirm the matching THB 7,500.
+2. In **Delivery**, dispatch the order and mark it as arrived. Handover remains blocked.
+3. In **Customer**, simulate verification, generate the THB 17,500 balance request and report payment.
+4. Return to **Merchant** to confirm, then **Delivery** to complete handover.
 
-## React Compiler
+Use **Demo controls** to advance time or replay a confirmation. A pending or expired request blocks a retry until the merchant resolves it. For cancellation, the proposed 24-hour cutoff uses the time of the request. Late requests require review.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run locally
 
-## Expanding the ESLint configuration
+Use Node.js 24 or 26 with npm.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+~~~sh
+npm ci
+npm run dev
+~~~
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+For verification, run these commands from the project root.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+~~~sh
+node --test model.test.mjs promptpay.test.mjs
+npm run lint
+npm run build
+~~~
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Scope and limits
 
-```
+The React and TypeScript demo uses fictional data in one browser tab. Reloading clears the order. Verification, refunds, stock and POS updates are simulated. Mobile checkout on the private network is a snapshot and does not sync with the merchant.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+**Real-money warning.** A separate local-only PromptPay utility generates transferable QR codes using a number entered by the operator. Scanners can read the number. It does not verify bank receipts or mark the sample order as paid. Use the simulation for the walkthrough. No live bank integration or in-store user testing is claimed.
